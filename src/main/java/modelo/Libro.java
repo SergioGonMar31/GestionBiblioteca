@@ -5,5 +5,5 @@ public class Libro {
     private String titulo;
     private int anyoPublicacion;
     private Autor autor;
-    
+
 }
