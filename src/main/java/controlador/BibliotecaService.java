@@ -1,9 +1,9 @@
-package modelo;
+package controlador;
 
-import modelo.MySQLImp.DAO.AutorDAOImpl;
+import modelo.Autor;
+import modelo.Libro;
 import modelo.MySQLImp.DAO.BibliotecaFacade;
 import modelo.MySQLImp.DAO.DAOFactory;
-import modelo.MySQLImp.DAO.LibroDAOImpl;
 
 import java.util.ArrayList;
 

@@ -44,7 +44,7 @@ public class LibroDAOImpl implements LibroDAO {
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    Autor autor = new Autor(rs.getInt("id"), rs.getString("nombre"), rs.getString("pais"));
+                    Autor autor = new Autor(rs.getString("nombre"), rs.getString("pais"));
                     return new Libro(rs.getString("isbn"),
                             rs.getString("titulo"),
                             rs.getInt("anyo_publicacion"),
