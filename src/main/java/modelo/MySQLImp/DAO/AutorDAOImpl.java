@@ -37,7 +37,7 @@ public class AutorDAOImpl implements AutorDAO{
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return new Autor(rs.getInt("id"), rs.getString("nombre"), rs.getString("pais"));
+                    return new Autor(rs.getString("nombre"), rs.getString("pais"));
                 }
             }
 
