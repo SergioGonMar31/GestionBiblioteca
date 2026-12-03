@@ -37,4 +37,8 @@ public class Autor {
     public void setPais(String pais) {
         this.pais = pais;
     }
+    @Override
+    public String toString(){
+        return "Autor: Nombre: "+getNombre()+", Pais: "+getPais();
+    }
 }

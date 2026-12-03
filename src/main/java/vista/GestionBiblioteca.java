@@ -1,9 +1,12 @@
 package vista;
 
 import controlador.BibliotecaService;
+import modelo.Autor;
+import modelo.MySQLImp.DAO.DAOFactory;
 import utiles.Depurar;
 
 import javax.swing.*;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class GestionBiblioteca {
@@ -19,7 +22,11 @@ public class GestionBiblioteca {
                     BibliotecaService.bibliotecaService("src/main/java/resources/libros.csv");
                     break;
                 case "2":
-                    
+                    ArrayList<Autor> autores = DAOFactory.getAutorDAO().read();
+                    for(Autor a : autores){
+                        int i=1;
+                        System.out.println(i+a.toString());
+                    }
                     break;
                 default:
                     System.out.println("Introduce una opción valida.");

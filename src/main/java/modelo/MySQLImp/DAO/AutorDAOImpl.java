@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class AutorDAOImpl implements AutorDAO{
     @Override
@@ -45,6 +46,25 @@ public class AutorDAOImpl implements AutorDAO{
             System.out.println("ERROR!! leyendo la BD: " + e.getMessage());
         }
         return null;
+    }
+
+    @Override
+    public ArrayList<Autor> read() {
+        ArrayList<Autor> autores = new ArrayList<>();
+        String sql = "SELECT id, nombre, pais FROM autores";
+
+        try (Connection con = ConexionSingleton.getInstance().getConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                autores.add(new Autor(rs.getString("nombre"), rs.getString("pais")));
+            }
+
+        } catch (SQLException e) {
+            System.out.println("ERROR!! leyendo la BD: " + e.getMessage());
+        }
+        return autores;
     }
 
     @Override
