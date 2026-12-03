@@ -9,29 +9,29 @@ import java.sql.SQLException;
 public class TablasImp {
     public static void inicializarTablas() {
         String sqlAutor = """
-                CREATE TABLE IF NOT EXISTS autor(
-                    idAutor INT AUTO_INCREMENT PRIMARY KEY,
+                CREATE TABLE IF NOT EXISTS autores(
+                    id INT AUTO_INCREMENT PRIMARY KEY,
                     nombre VARCHAR(100) NOT NULL,
                     pais VARCHAR(50)
                 );
                 """;
 
         String sqlLibro = """
-                CREATE TABLE IF NOT EXISTS libro(
+                CREATE TABLE IF NOT EXISTS libros(
                     isbn VARCHAR(20) PRIMARY KEY,
                     titulo VARCHAR(200) NOT NULL,
-                    anyoPublicacion INT,
-                    idAutor INT,
-                    FOREIGN KEY(idAutor) REFERENCES autor(idAutor)
+                    anyo_publicacion INT,
+                    id_autor INT,
+                    FOREIGN KEY(id_autor) REFERENCES autores(id)
                 );
                 """;
 
-        try (Connection con = ConexionSingleton.getInstance().getConexion()){
-            PreparedStatement psAutor = con.prepareStatement(sqlAutor);
-            PreparedStatement psLibro = con.prepareStatement(sqlLibro);
+        try (Connection con = ConexionSingleton.getInstance().getConexion();
+             PreparedStatement psAutor = con.prepareStatement(sqlAutor);
+             PreparedStatement psLibro = con.prepareStatement(sqlLibro)) {
             psAutor.executeUpdate();
             psLibro.executeUpdate();
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.err.println("Error al crear las tablas");
         }
     }

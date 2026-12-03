@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class LibroDAOImpl implements LibroDAO {
     @Override
@@ -56,6 +57,36 @@ public class LibroDAOImpl implements LibroDAO {
             System.out.println("ERROR!! leyendo el libro: " + e.getMessage());
         }
         return null;
+    }
+
+    @Override
+    public ArrayList<Libro> read() {
+        String sql = "SELECT l.isbn, l.titulo, l.anyo_publicacion, "
+                + "       a.id, a.nombre, a.pais "
+                + "FROM libros l "
+                + "JOIN autores a ON l.id_autor = a.id";
+
+        ArrayList<Libro> libros = new ArrayList<>();
+
+        try (Connection con = ConexionSingleton.getInstance().getConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Autor autor = new Autor(rs.getString("nombre"), rs.getString("pais"));
+                Libro libro = new Libro(
+                        rs.getString("isbn"),
+                        rs.getString("titulo"),
+                        rs.getInt("anyo_publicacion"),
+                        autor
+                );
+                libros.add(libro);
+            }
+
+        } catch (SQLException e) {
+            System.out.println("ERROR!! leyendo la lista de libros: " + e.getMessage());
+        }
+        return libros;
     }
 
     @Override
