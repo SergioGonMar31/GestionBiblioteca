@@ -14,9 +14,9 @@ public class LibroDAOImpl implements LibroDAO {
     @Override
     public void create(Libro libro) {
         String sql = "INSERT IGNORE INTO libros (isbn, titulo, anyo_publicacion, id_autor) VALUES (?, ?, ?, ?)";
+        Connection con = ConexionSingleton.getInstance().getConexion();
 
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, libro.getIsbn());
             ps.setString(2, libro.getTitulo());
@@ -37,9 +37,8 @@ public class LibroDAOImpl implements LibroDAO {
                 + "FROM libros l "
                 + "JOIN autores a ON l.id_autor = a.id "
                 + "WHERE l.isbn = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, isbn);
 
@@ -67,9 +66,8 @@ public class LibroDAOImpl implements LibroDAO {
                 + "JOIN autores a ON l.id_autor = a.id";
 
         ArrayList<Libro> libros = new ArrayList<>();
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -92,9 +90,8 @@ public class LibroDAOImpl implements LibroDAO {
     @Override
     public void update(Libro libro) {
         String sql = "UPDATE libros SET titulo = ?, anyo_publicacion = ?, id_autor = ? WHERE isbn = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, libro.getTitulo());
             ps.setInt(2, libro.getAnyoPublicacion());
@@ -114,9 +111,8 @@ public class LibroDAOImpl implements LibroDAO {
     @Override
     public void delete(String isbn) {
         String sql = "DELETE FROM libros WHERE isbn = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, isbn);
 

@@ -4,7 +4,7 @@ import modelo.MySQLImp.DAO.TablasImp;
 import vista.GestionBiblioteca;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
         TablasImp.inicializarTablas();
         GestionBiblioteca.comenzar();
     }

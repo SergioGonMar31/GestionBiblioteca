@@ -26,13 +26,14 @@ public class TablasImp {
                 );
                 """;
 
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement psAutor = con.prepareStatement(sqlAutor);
+        Connection con = ConexionSingleton.getInstance().getConexion();
+
+        try (PreparedStatement psAutor = con.prepareStatement(sqlAutor);
              PreparedStatement psLibro = con.prepareStatement(sqlLibro)) {
             psAutor.executeUpdate();
             psLibro.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("Error al crear las tablas");
+            System.err.println("Error al crear las tablas: " + e.getMessage());
         }
     }
 }

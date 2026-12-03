@@ -13,9 +13,8 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public void create(Autor autor) {
         String sql = "INSERT IGNORE INTO autores (nombre, pais) VALUES (?, ?)";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, autor.getNombre());
             ps.setString(2, autor.getPais());
@@ -30,9 +29,8 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public Autor read(int idAutor) {
         String sql = "SELECT id, nombre, pais FROM autores WHERE id = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, idAutor);
 
@@ -52,9 +50,8 @@ public class AutorDAOImpl implements AutorDAO{
     public ArrayList<Autor> read() {
         ArrayList<Autor> autores = new ArrayList<>();
         String sql = "SELECT id, nombre, pais FROM autores";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -70,9 +67,8 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public void update(Autor autor) {
         String sql = "UPDATE autores SET nombre = ?, pais = ? WHERE id = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, autor.getNombre());
             ps.setString(2, autor.getPais());
@@ -91,9 +87,8 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public void delete(int id) {
         String sql = "DELETE FROM autores WHERE id = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 
