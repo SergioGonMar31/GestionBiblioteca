@@ -9,8 +9,7 @@ public class Autor {
     public Autor() {
     }
 
-    public Autor(int idAutor, String nombre, String pais) {
-        this.idAutor = idAutor;
+    public Autor(String nombre, String pais) {
         this.nombre = nombre;
         this.pais = pais;
     }

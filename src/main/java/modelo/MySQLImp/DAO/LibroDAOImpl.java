@@ -12,7 +12,7 @@ import java.sql.SQLException;
 public class LibroDAOImpl implements LibroDAO {
     @Override
     public void create(Libro libro) {
-        String sql = "INSERT INTO libros (isbn, titulo, anyo_publicacion, id_autor) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT IGNORE INTO libros (isbn, titulo, anyo_publicacion, id_autor) VALUES (?, ?, ?, ?)";
 
         try (Connection con = ConexionSingleton.getInstance().getConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {

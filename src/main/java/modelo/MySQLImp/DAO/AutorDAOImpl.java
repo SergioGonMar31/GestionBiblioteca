@@ -11,14 +11,13 @@ import java.sql.SQLException;
 public class AutorDAOImpl implements AutorDAO{
     @Override
     public void create(Autor autor) {
-        String sql = "INSERT INTO autores (id, nombre, pais) VALUES (?, ?, ?)";
+        String sql = "INSERT IGNORE INTO autores (nombre, pais) VALUES (?, ?)";
 
         try (Connection con = ConexionSingleton.getInstance().getConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setInt(1, autor.getIdAutor());
-            ps.setString(2, autor.getNombre());
-            ps.setString(3, autor.getPais());
+            ps.setString(1, autor.getNombre());
+            ps.setString(2, autor.getPais());
 
             ps.executeUpdate();
 
