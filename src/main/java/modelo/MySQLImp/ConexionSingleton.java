@@ -10,9 +10,9 @@ public class ConexionSingleton {
 
     private ConexionSingleton() {
         try {
-            String url = null;
-            String usuario = null;
-            String password = null;
+            String url = "jdbc:mariadb://localhost:3306/biblioteca";
+            String usuario = "biblioteca";
+            String password = "biblioteca12340!";
 
             this.conexion = DriverManager.getConnection(url, usuario, password);
             System.out.println("Conexión creada correctamente.");
