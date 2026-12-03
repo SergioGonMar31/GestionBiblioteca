@@ -7,10 +7,7 @@ public class BibliotecaFacade {
     private AutorDAO autorDAO;
     private LibroDAO libroDAO;
 
-    public BibliotecaFacade(
-    AutorDAO autorDAO,
-    LibroDAO libroDAO) {
-
+    public BibliotecaFacade(AutorDAO autorDAO, LibroDAO libroDAO) {
         this.autorDAO = autorDAO;
         this.libroDAO = libroDAO;
     }
