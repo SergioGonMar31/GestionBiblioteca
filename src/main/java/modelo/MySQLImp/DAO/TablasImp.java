@@ -12,7 +12,8 @@ public class TablasImp {
                 CREATE TABLE IF NOT EXISTS autores(
                     id INT AUTO_INCREMENT PRIMARY KEY,
                     nombre VARCHAR(100) NOT NULL,
-                    pais VARCHAR(50)
+                    pais VARCHAR(50) NOT NULL,
+                    UNIQUE KEY uk_autor_nombre_pais (nombre, pais)
                 );
                 """;
 
