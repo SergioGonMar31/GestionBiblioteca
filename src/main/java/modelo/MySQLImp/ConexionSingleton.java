@@ -10,7 +10,7 @@ public class ConexionSingleton {
 
     private ConexionSingleton() {
         try {
-            String url = "jdbc:mariadb://localhost:3306/biblioteca";
+            String url = "jdbc:mariadb://localhost:3306/biblioteca?sslMode=disable";
             String usuario = "biblioteca";
             String password = "biblioteca12340!";
 

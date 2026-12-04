@@ -3,25 +3,24 @@ package modelo.MySQLImp.DAO;
 import modelo.Autor;
 import modelo.MySQLImp.ConexionSingleton;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 
 public class AutorDAOImpl implements AutorDAO{
     @Override
     public void create(Autor autor) {
-        String sql = "INSERT IGNORE INTO autores (nombre, pais) VALUES (?, ?)";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
+        String sql = "INSERT INTO autores (nombre, pais) VALUES (?, ?) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)";
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, autor.getNombre());
             ps.setString(2, autor.getPais());
-
             ps.executeUpdate();
 
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    autor.setIdAutor(rs.getInt(1));
+                }
+            }
         } catch (SQLException e) {
             System.out.println("ERROR!! No se pudo insertar '" + autor.getNombre() + "': " + e.getMessage());
         }
@@ -30,9 +29,8 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public Autor read(int idAutor) {
         String sql = "SELECT id, nombre, pais FROM autores WHERE id = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, idAutor);
 
@@ -51,14 +49,15 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public ArrayList<Autor> read() {
         ArrayList<Autor> autores = new ArrayList<>();
-        String sql = "SELECT id, nombre, pais FROM autores";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
+        String sql = "SELECT id, nombre, pais FROM autores ORDER BY id";
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                autores.add(new Autor(rs.getString("nombre"), rs.getString("pais")));
+                Autor autor = new Autor(rs.getString("nombre"), rs.getString("pais"));
+                autor.setIdAutor(rs.getInt("id"));
+                autores.add(autor);
             }
 
         } catch (SQLException e) {
@@ -70,9 +69,8 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public void update(Autor autor) {
         String sql = "UPDATE autores SET nombre = ?, pais = ? WHERE id = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, autor.getNombre());
             ps.setString(2, autor.getPais());
@@ -91,9 +89,8 @@ public class AutorDAOImpl implements AutorDAO{
     @Override
     public void delete(int id) {
         String sql = "DELETE FROM autores WHERE id = ?";
-
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        Connection con = ConexionSingleton.getInstance().getConexion();
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id);
 

@@ -12,7 +12,8 @@ public class TablasImp {
                 CREATE TABLE IF NOT EXISTS autores(
                     id INT AUTO_INCREMENT PRIMARY KEY,
                     nombre VARCHAR(100) NOT NULL,
-                    pais VARCHAR(50)
+                    pais VARCHAR(50) NOT NULL,
+                    UNIQUE KEY uk_autor_nombre_pais (nombre, pais)
                 );
                 """;
 
@@ -26,13 +27,14 @@ public class TablasImp {
                 );
                 """;
 
-        try (Connection con = ConexionSingleton.getInstance().getConexion();
-             PreparedStatement psAutor = con.prepareStatement(sqlAutor);
+        Connection con = ConexionSingleton.getInstance().getConexion();
+
+        try (PreparedStatement psAutor = con.prepareStatement(sqlAutor);
              PreparedStatement psLibro = con.prepareStatement(sqlLibro)) {
             psAutor.executeUpdate();
             psLibro.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("Error al crear las tablas");
+            System.err.println("Error al crear las tablas: " + e.getMessage());
         }
     }
 }

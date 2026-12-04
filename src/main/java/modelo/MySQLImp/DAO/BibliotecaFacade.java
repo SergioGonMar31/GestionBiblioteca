@@ -14,6 +14,7 @@ public class BibliotecaFacade {
 
     public void registrarLibroCompleto(Libro libro, Autor autor) {
         autorDAO.create(autor);
+        libro.setAutor(autor);
         libroDAO.create(libro);
     }
 }

@@ -24,8 +24,7 @@ public class GestionBiblioteca {
                 case "2":
                     ArrayList<Autor> autores = DAOFactory.getAutorDAO().read();
                     for(Autor a : autores){
-                        int i=1;
-                        System.out.println(i+a.toString());
+                        System.out.println(a.toString());
                     }
                     break;
                 default:
