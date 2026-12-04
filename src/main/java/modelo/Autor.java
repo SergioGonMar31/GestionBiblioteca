@@ -39,6 +39,6 @@ public class Autor {
     }
     @Override
     public String toString(){
-        return getIdAutor() + ". Autor: Nombre: "+getNombre()+", Pais: "+getPais();
+        return "Autor: Nombre: "+getNombre()+", Pais: "+getPais() + ", id: " + getIdAutor();
     }
 }

@@ -9,7 +9,7 @@ public class Libro {
     public Libro() {
     }
 
-    public Libro(String titulo, String isbn, int anyoPublicacion, Autor autor) {
+    public Libro(String isbn, String titulo, int anyoPublicacion, Autor autor) {
         this.titulo = titulo;
         this.isbn = isbn;
         this.anyoPublicacion = anyoPublicacion;

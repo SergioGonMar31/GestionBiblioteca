@@ -26,12 +26,16 @@ public class GestionBiblioteca {
                     ArrayList<Autor> autores = DAOFactory.getAutorDAO().read();
                     ArrayList<Libro> libros = DAOFactory.getLibroDAO().read();
                     System.out.println("\n==AUTORES==");
+                    int i = 0;
                     for(Autor a : autores){
-                        System.out.println(a.toString());
+                        i++;
+                        System.out.println(i + ". " + a.toString());
                     }
                     System.out.println("\n==LIBROS==");
+                    i = 0;
                     for(Libro l : libros){
-                        System.out.println(l.toString());
+                        i++;
+                        System.out.println(i + ". " + l.toString());
                     }
                     break;
                 default:

@@ -26,7 +26,7 @@ public class ImporterCsv {
                         String nombreAutor = datosLinea[3];
                         String pais = datosLinea[4];
                         Autor autor = new Autor(nombreAutor, pais);
-                        Libro libro = new Libro(titulo, isbn, anyoPublicacion, autor);
+                        Libro libro = new Libro(isbn, titulo, anyoPublicacion, autor);
                         libros.add(libro);
                     } catch (NumberFormatException | ArrayIndexOutOfBoundsException e){
                         System.err.println("Error al leer línea: " + linea);
