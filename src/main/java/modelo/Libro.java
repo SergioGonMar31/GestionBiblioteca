@@ -48,6 +48,6 @@ public class Libro {
         this.autor = autor;
     }
     public String toString(){
-        return "Libro: "+autor.toString()+", Titulo: "+titulo+" Año publicacion: "+anyoPublicacion+" ISBN: "+isbn;
+        return "Libro: Autor: "+autor.getNombre()+", Titulo: "+titulo+" Año publicacion: "+anyoPublicacion+" ISBN: "+isbn;
     }
 }

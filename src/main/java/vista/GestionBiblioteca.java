@@ -2,6 +2,7 @@ package vista;
 
 import controlador.BibliotecaService;
 import modelo.Autor;
+import modelo.Libro;
 import modelo.MySQLImp.DAO.DAOFactory;
 import utiles.Depurar;
 
@@ -23,8 +24,14 @@ public class GestionBiblioteca {
                     break;
                 case "2":
                     ArrayList<Autor> autores = DAOFactory.getAutorDAO().read();
+                    ArrayList<Libro> libros = DAOFactory.getLibroDAO().read();
+                    System.out.println("\n==AUTORES==");
                     for(Autor a : autores){
                         System.out.println(a.toString());
+                    }
+                    System.out.println("\n==LIBROS==");
+                    for(Libro l : libros){
+                        System.out.println(l.toString());
                     }
                     break;
                 default:
